@@ -15,6 +15,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@main
 
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-utils zstd
+
       - name: Download ImageBuilder
         run: |
           wget https://downloads.immortalwrt.org/releases/25.12.2/targets/armsr/armv8/immortalwrt-imagebuilder-${{ env.IMAGEBUILDER_VERSION }}-armsr-armv8.Linux-x86_64.tar.zst
