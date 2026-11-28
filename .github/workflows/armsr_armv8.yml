@@ -1,0 +1,47 @@
+name: Build ImmortalWrt-25.12.2 for armsr_armv8
+
+on:
+  workflow_dispatch:
+
+env:
+  IMAGEBUILDER_VERSION: 25.12.2
+  IMAGEBUILDER_DIR: immortalwrt-imagebuilder-25.12.2-armsr-armv8.Linux-x86_64
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@main
+
+      - name: Download ImageBuilder
+        run: |
+          wget https://downloads.immortalwrt.org/releases/25.12.2/targets/armsr/armv8/immortalwrt-imagebuilder-${{ env.IMAGEBUILDER_VERSION }}-armsr-armv8.Linux-x86_64.tar.zst
+          tar --zstd -xvf immortalwrt-imagebuilder-*.tar.zst
+          ls -lh ${{ env.IMAGEBUILDER_DIR }}/bin/targets/armsr/armv8/ || true
+
+      - name: Build image
+        working-directory: ./${{ env.IMAGEBUILDER_DIR }}
+        run: |
+          make image PROFILE=generic PACKAGES="luci luci-ssl luci-app-amlogic"
+          ls -lh bin/targets/armsr/armv8/*rootfs.tar.gz
+
+      - name: Package N1 firmware
+        uses: ophub/amlogic-s9xxx-openwrt@main
+        with:
+          openwrt_path: ${{ env.IMAGEBUILDER_DIR }}/bin/targets/armsr/armv8/*rootfs.tar.gz
+          openwrt_board: s905d
+          kernel_repo: ophub/kernel
+          kernel_usage: flippy
+          openwrt_kernel: 6.12.y
+          openwrt_size: 512/2048
+          builder_name: nantayo
+          openwrt_files: armsr/armv8/N1/files
+
+      - name: Upload firmware to artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: N1-25.12.2-6.12.y
+          path: ${{ env.PACKAGED_OUTPUTPATH }}/*.img.gz
+          if-no-files-found: error
