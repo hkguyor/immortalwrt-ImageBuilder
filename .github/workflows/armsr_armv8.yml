@@ -24,7 +24,7 @@ jobs:
       - name: Build image
         working-directory: ./${{ env.IMAGEBUILDER_DIR }}
         run: |
-          make image PROFILE=generic PACKAGES="luci luci-ssl luci-app-amlogic"
+          make image PROFILE=generic PACKAGES="luci luci-ssl"
           ls -lh bin/targets/armsr/armv8/*rootfs.tar.gz
 
       - name: Package N1 firmware
