@@ -45,7 +45,7 @@ jobs:
           openwrt_files: armsr/armv8/N1/files
 
       - name: Upload firmware to artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: N1-25.12.2-6.12.y
           path: ${{ env.PACKAGED_OUTPUTPATH }}/*.img.gz
