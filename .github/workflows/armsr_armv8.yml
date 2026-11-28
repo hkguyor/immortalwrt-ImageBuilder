@@ -29,7 +29,7 @@ jobs:
       - name: Build image
         working-directory: ./${{ env.IMAGEBUILDER_DIR }}
         run: |
-          make image PROFILE=generic PACKAGES="luci luci-ssl luci-app-homeproxy luci-app-passwall luci-app-podman luci-app-samba4 luci-app-ttyd luci-app-vlmcsd"
+          make image PROFILE=generic PACKAGES="luci luci-ssl luci-app-homeproxy luci-app-passwall luci-app-samba4 luci-app-ttyd luci-app-vlmcsd"
           ls -lh bin/targets/armsr/armv8/*rootfs.tar.gz
 
       - name: Package N1 firmware
