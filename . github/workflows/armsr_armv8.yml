@@ -1,0 +1,33 @@
+name: Build ImmortalWrt-25.12.2 for armsr_armv8
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@main
+
+      - name: Download ImageBuilder
+        run: |
+          wget https://downloads.immortalwrt.org/releases/25.12.2/targets/armsr/armv8/immortalwrt-imagebuilder-25.12.2-armsr-armv8.Linux-x86_64.tar.zst
+          tar --zstd -xvf immortalwrt-imagebuilder-*.tar.zst
+
+      - name: Build image
+        working-directory: ./immortalwrt-imagebuilder-25.12.2-armsr-armv8.Linux-x86_64
+        run: |
+          make image PROFILE=generic PACKAGES="luci luci-ssl luci-app-amlogic"
+
+      - name: Package N1 firmware
+        uses: ophub/amlogic-s9xxx-openwrt@main
+        with:
+          openwrt_path: immortalwrt-imagebuilder-25.12.2-armsr-armv8.Linux-x86_64/bin/targets/armsr/armv8/*rootfs.tar.gz
+          openwrt_board: s905d
+          kernel_repo: ophub/kernel
+          kernel_usage: flippy
+          openwrt_kernel: 6.12.y
+          openwrt_size: 512/2048
+          builder_name: nantayo
+          openwrt_files: armsr/armv8/N1/files
