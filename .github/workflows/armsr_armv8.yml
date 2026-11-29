@@ -38,7 +38,37 @@ jobs:
       - name: Build image
         working-directory: ./${{ env.IMAGEBUILDER_DIR }}
         run: |
-          make image PROFILE=generic PACKAGES="luci luci-ssl luci-app-homeproxy luci-app-openclash luci-app-passwall luci-app-samba4 luci-app-ttyd luci-app-vlmcsd docker dockerd luci-app-dockerman btrfs-progs e2fsprogs fdisk jq lsblk blkid" ROOTFS_PARTSIZE=512
+          make image PROFILE=generic \
+            PACKAGES=" \
+              luci \
+              luci-ssl \
+              luci-i18n-base-zh-tw \
+              luci-i18n-firewall-zh-cn \
+              luci-app-argon-config \
+              luci-i18n-argon-config-zh-cn \
+              luci-app-homeproxy \
+              luci-i18n-homeproxy-zh-cn \
+              luci-app-openclash \
+              luci-app-passwall \
+              luci-i18n-passwall-zh-cn \
+              luci-app-samba4 \
+              luci-i18n-samba4-zh-cn \
+              luci-app-ttyd \
+              luci-i18n-ttyd-zh-cn \
+              luci-app-vlmcsd \
+              luci-i18n-vlmcsd-zh-cn \
+              docker \
+              dockerd \
+              luci-app-dockerman \
+              luci-i18n-dockerman-zh-cn \
+              btrfs-progs \
+              e2fsprogs \
+              fdisk \
+              jq \
+              lsblk \
+              blkid \
+            " \
+            ROOTFS_PARTSIZE=512
           ls -lh bin/targets/armsr/armv8/*rootfs.tar.gz
       - name: Package N1 firmware
         uses: ophub/amlogic-s9xxx-openwrt@main
@@ -74,7 +104,37 @@ jobs:
       - name: Build image
         working-directory: ./${{ env.IMAGEBUILDER_DIR }}
         run: |
-          make image PROFILE=generic PACKAGES="luci luci-ssl luci-app-homeproxy luci-app-openclash luci-app-passwall luci-app-samba4 luci-app-ttyd luci-app-vlmcsd docker dockerd luci-app-dockerman btrfs-progs e2fsprogs fdisk jq lsblk blkid" ROOTFS_PARTSIZE=512
+          make image PROFILE=generic \
+            PACKAGES=" \
+              luci \
+              luci-ssl \
+              luci-i18n-base-zh-tw \
+              luci-i18n-firewall-zh-cn \
+              luci-app-argon-config \
+              luci-i18n-argon-config-zh-cn \
+              luci-app-homeproxy \
+              luci-i18n-homeproxy-zh-cn \
+              luci-app-openclash \
+              luci-app-passwall \
+              luci-i18n-passwall-zh-cn \
+              luci-app-samba4 \
+              luci-i18n-samba4-zh-cn \
+              luci-app-ttyd \
+              luci-i18n-ttyd-zh-cn \
+              luci-app-vlmcsd \
+              luci-i18n-vlmcsd-zh-cn \
+              docker \
+              dockerd \
+              luci-app-dockerman \
+              luci-i18n-dockerman-zh-cn \
+              btrfs-progs \
+              e2fsprogs \
+              fdisk \
+              jq \
+              lsblk \
+              blkid \
+            " \
+            ROOTFS_PARTSIZE=512
           ls -lh bin/targets/armsr/armv8/*rootfs.tar.gz
       - name: Package OECT firmware
         uses: ophub/amlogic-s9xxx-openwrt@main
