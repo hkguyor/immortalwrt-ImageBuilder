@@ -1,6 +1,6 @@
 # ImmortalWrt-ImageBuilder
 
-用 ImageBuilder 編譯 ImmortalWrt 25.12.2，給 【entity-N1¦canonical_name=N1】 和 OECT 用，不用完整源碼編譯。
+用 ImageBuilder 編譯 ImmortalWrt 25.12.2，給 N1 和 OECT 用，不用完整源碼編譯。
 
 ## 支援板子
 
