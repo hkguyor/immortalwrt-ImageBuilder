@@ -1,0 +1,20 @@
+#!/bin/sh
+# 首次開機啟動後台自動裝，唔擋開機，失敗不刪，下次再試
+cat > /etc/auto-install.sh <<'EOS'
+#!/bin/sh
+exec >>/tmp/auto-install.log 2>&1
+echo "=== auto-install start $(date) ==="
+for i in $(seq 1 24); do
+  ping -c1 -W2 223.5.5.5 >/dev/null 2>&1 && break
+  sleep 5
+done
+apk update
+apk add jq btrfs-progs
+curl -fsSL git.io/luci-app-amlogic | bash
+echo "=== auto-install done $(date) ==="
+rm -f /etc/auto-install.sh
+EOS
+chmod +x /etc/auto-install.sh
+nohup /etc/auto-install.sh >/tmp/auto-install.log 2>&1 &
+rm -f /etc/uci-defaults/99-auto-install
+exit 0
