@@ -1,5 +1,8 @@
 name: Build ImmortalWrt-25.12.2 for armsr_armv8
 
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
     inputs:
@@ -48,12 +51,11 @@ jobs:
           openwrt_size: 512/2048
           builder_name: nantayo
           openwrt_files: armsr/armv8/N1/files
-      - name: Upload firmware to artifact
-        uses: actions/upload-artifact@v5
+      - name: Release firmware
+        uses: softprops/action-gh-release@v2
         with:
-          name: N1-25.12.2-6.12.y
-          path: ${{ env.PACKAGED_OUTPUTPATH }}/*.img.gz
-          if-no-files-found: error
+          tag_name: N1-25.12.2-6.12.y-${{ github.run_number }}
+          files: ${{ env.PACKAGED_OUTPUTPATH }}/*.img.gz
 
   build-oect:
     if: ${{ inputs.board == 'OECT' || inputs.board == 'all' }}
@@ -85,9 +87,8 @@ jobs:
           openwrt_size: 512/2048
           builder_name: nantayo
           openwrt_files: armsr/armv8/OECT/files
-      - name: Upload firmware to artifact
-        uses: actions/upload-artifact@v5
+      - name: Release firmware
+        uses: softprops/action-gh-release@v2
         with:
-          name: OECT-25.12.2-6.1.y
-          path: ${{ env.PACKAGED_OUTPUTPATH }}/*.img.gz
-          if-no-files-found: error
+          tag_name: OECT-25.12.2-6.1.y-${{ github.run_number }}
+          files: ${{ env.PACKAGED_OUTPUTPATH }}/*.img.gz
