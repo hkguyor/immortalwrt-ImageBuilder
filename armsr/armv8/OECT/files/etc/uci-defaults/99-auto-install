@@ -1,16 +1,20 @@
 #!/bin/sh
-# 首次開機啟動後台自動裝，唔擋開機，失敗不刪，下次再試
 cat > /etc/auto-install.sh <<'EOS'
 #!/bin/sh
 exec >>/tmp/auto-install.log 2>&1
 echo "=== auto-install start $(date) ==="
+OK=0
 for i in $(seq 1 24); do
-  ping -c1 -W2 223.5.5.5 >/dev/null 2>&1 && break
+  ping -c1 -W2 223.5.5.5 >/dev/null 2>&1 && { OK=1; break; }
   sleep 5
 done
-apk update
-apk add jq btrfs-progs
-curl -fsSL git.io/luci-app-amlogic | bash
+if [ "$OK" = "0" ]; then
+  echo "no network, keep script, retry next boot"
+  exit 1
+fi
+apk update || { echo "apk update failed, retry next boot"; exit 1; }
+apk add jq btrfs-progs || exit 1
+curl -fsSL git.io/luci-app-amlogic | bash || { echo "amlogic install failed"; exit 1; }
 echo "=== auto-install done $(date) ==="
 rm -f /etc/auto-install.sh
 EOS
