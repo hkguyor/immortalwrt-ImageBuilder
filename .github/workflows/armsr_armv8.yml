@@ -24,19 +24,12 @@ jobs:
         run: |
           wget https://downloads.immortalwrt.org/releases/25.12.2/targets/armsr/armv8/immortalwrt-imagebuilder-${{ env.IMAGEBUILDER_VERSION }}-armsr-armv8.Linux-x86_64.tar.zst
           tar --zstd -xvf immortalwrt-imagebuilder-*.tar.zst
-          ls -lh ${{ env.IMAGEBUILDER_DIR }}/bin/targets/armsr/armv8/ || true
-
-      - name: Add honk feed
-        working-directory: ./${{ env.IMAGEBUILDER_DIR }}
-        run: |
-          wget -O keys/daeuniverse.pem https://openwrt.daeuniverse.org/public-key.pem
-          echo "@daeuniverse https://openwrt.daeuniverse.org/25.12/packages/aarch64_generic/packages.adb" >> repositories.conf
-          cat repositories.conf    
+          ls -lh ${{ env.IMAGEBUILDER_DIR }}/bin/targets/armsr/armv8/ || true   
 
       - name: Build image
         working-directory: ./${{ env.IMAGEBUILDER_DIR }}
         run: |
-          make image PROFILE=generic PACKAGES="luci luci-ssl luci-app-homeproxy luci-app-openclash luci-app-passwall luci-app-samba4 luci-app-ttyd luci-app-vlmcsd honk@daeuniverse luci-app-honk@daeuniverse"
+          make image PROFILE=generic PACKAGES="luci luci-ssl luci-app-homeproxy luci-app-openclash luci-app-passwall luci-app-samba4 luci-app-ttyd luci-app-vlmcsd"
           ls -lh bin/targets/armsr/armv8/*rootfs.tar.gz
 
       - name: Package N1 firmware
