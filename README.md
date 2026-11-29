@@ -28,7 +28,7 @@
 - `docker` + `dockerman`
 - `btrfs-progs`、`e2fsprogs`、`fdisk`、`jq`
 
-## 首次開機自動裝
+## 首次開機自動安裝
 
 第一次開機請連接網絡，後台自動下載安裝（請等待幾分鐘）：
 
