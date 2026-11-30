@@ -1,6 +1,8 @@
 #!/bin/sh
 cat > /etc/auto-install.sh <<'EOS'
 #!/bin/sh
+exec 9>/tmp/auto-install.lock
+flock -n 9 || exit 0
 exec >>/tmp/auto-install.log 2>&1
 echo "=== auto-install start $(date) ==="
 OK=0
@@ -17,10 +19,9 @@ apk add jq btrfs-progs || exit 1
 curl -fsSL https://raw.githubusercontent.com/ophub/luci-app-amlogic/main/install.sh | bash || { echo "amlogic install failed"; exit 1; }
 echo "=== auto-install done $(date) ==="
 sed -i '/auto-install.sh/d' /etc/rc.local
-rm -f /etc/auto-install.sh
+rm -f /etc/auto-install.sh /tmp/auto-install.lock
 EOS
 chmod +x /etc/auto-install.sh
 grep -q "auto-install.sh" /etc/rc.local || sed -i '/exit 0/i /etc/auto-install.sh &' /etc/rc.local
-nohup /etc/auto-install.sh >/tmp/auto-install.log 2>&1 &
 rm -f /etc/uci-defaults/99-auto-install
 exit 0
