@@ -26,6 +26,28 @@ apk update || exit 1
 apk add honk@daeuniverse luci-app-honk@daeuniverse || { echo "honk install failed"; exit 1; }
 if [ -f /etc/honk/config.dae ]; then
   sed -i 's/br-lan/eth0/g' /etc/honk/config.dae
+  python3 - <<'PYEOF'
+import re, pathlib
+p = pathlib.Path('/etc/honk/config.dae')
+t = p.read_text()
+new_dns = """dns {
+    upstream {
+        alidns: 'udp://223.5.5.5:53'
+        googledns: 'udp://8.8.8.8:53'
+    }
+    routing {
+        request {
+            qname(geosite:cn) -> alidns
+            fallback: googledns
+        }
+        response {
+            fallback: accept
+        }
+    }
+}"""
+t = re.sub(r'dns\s*\{.*?\n\}', new_dns, t, count=1, flags=re.DOTALL)
+p.write_text(t)
+PYEOF
   /etc/init.d/honk restart || true
 fi
 echo "=== auto-install done $(date) ==="
