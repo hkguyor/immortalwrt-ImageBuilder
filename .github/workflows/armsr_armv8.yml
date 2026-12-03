@@ -156,7 +156,6 @@ jobs:
               kmod-fs-exfat \
               kmod-fs-ntfs3 \
               kmod-ata-ahci \
-              kmod-ata-ahci-platform \
               kmod-ata-core \
               kmod-scsi-core \
               kmod-scsi-generic \
