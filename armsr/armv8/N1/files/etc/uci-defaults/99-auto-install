@@ -33,7 +33,7 @@ if [ -f /etc/honk/config.dae ]; then
   /etc/init.d/honk restart || true
 fi
 wget -O /etc/apk/keys/gunanovo@github.io.pub https://gunanovo.github.io/openwrt-tailscale/key-build.rsa.pub || { echo "tailscale key failed"; exit 1; }
-grep -q "gunanovo.github.io/openwrt-tailscale" /etc/apk/repositories.d/customfeeds.list || echo "https://gunanovo.github.io/openwrt-tailscale/$(cat /etc/apk/arch)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
+grep -q "gunanovo.github.io/openwrt-tailscale" /etc/apk/repositories.d/customfeeds.list 2>/dev/null || echo "https://gunanovo.github.io/openwrt-tailscale/$(cat /etc/apk/arch)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
 apk update || exit 1
 apk add tailscale || { echo "tailscale install failed"; exit 1; }
 echo "=== auto-install done $(date) ==="
