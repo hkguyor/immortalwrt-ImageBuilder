@@ -27,15 +27,14 @@
 - `luci-app-ttyd`
 - `luci-app-vlmcsd`
 - `docker` + `dockerman`
-- `tailscale`
 - `btrfs-progs`、`e2fsprogs`、`fdisk`、`jq`
 
 ## 首次開機自動安裝
 
 第一次開機請連接網絡，後台自動下載安裝（請等待幾分鐘）：
 
-- N1：`luci-app-amlogic` + `honk` + `luci-app-honk`
-- OECT：`luci-app-amlogic`，無 `honk`
+- N1：`luci-app-amlogic` + `honk` + `luci-app-honk` + `tailscale`
+- OECT：`luci-app-amlogic` + `tailscale`，無 `honk`
 
 可選：查看 `/tmp/auto-install.log`，如有 `auto-install done` 便是成功。
 
