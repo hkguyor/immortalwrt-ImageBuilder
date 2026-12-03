@@ -18,6 +18,25 @@ apk update || { echo "apk update failed, retry next boot"; exit 1; }
 apk add jq btrfs-progs || exit 1
 curl -fsSL ophub.org/luci-app-amlogic -o /tmp/amlogic.sh || { echo "amlogic download failed"; exit 1; }
 bash /tmp/amlogic.sh || { echo "amlogic install failed"; exit 1; }
+if [ -f /sys/kernel/btf/vmlinux ]; then
+  echo "BTF found $(uname -r), install honk"
+  wget -O /etc/apk/keys/daeuniverse.pem https://openwrt.daeuniverse.org/public-key.pem || { echo "daeuniverse key failed"; exit 1; }
+  . /etc/openwrt_release
+  FEED=https://openwrt.daeuniverse.org/$(echo "$DISTRIB_RELEASE" | cut -d. -f1-2)
+  echo "@daeuniverse $FEED/packages/$DISTRIB_ARCH/packages.adb" > /etc/apk/repositories.d/daeuniverse.list
+  apk update || exit 1
+  apk add honk@daeuniverse luci-app-honk@daeuniverse || { echo "honk install failed"; exit 1; }
+  if [ -f /etc/honk/config.dae ]; then
+    sed -i 's/br-lan/eth0/g' /etc/honk/config.dae
+    sed -i "s|local: .*|alidns: 'udp://223.5.5.5:53'|" /etc/honk/config.dae
+    sed -i "/alidns:/a \\        googledns: 'udp://8.8.8.8:53'" /etc/honk/config.dae
+    sed -i "s|fallback: local|fallback: googledns|" /etc/honk/config.dae
+    sed -i "/fallback: googledns/i \\            qname(geosite:cn) -> alidns" /etc/honk/config.dae
+    /etc/init.d/honk restart || true
+  fi
+else
+  echo "no BTF $(uname -r), skip honk"
+fi
 wget -O /etc/apk/keys/gunanovo@github.io.pub https://gunanovo.github.io/openwrt-tailscale/key-build.rsa.pub || { echo "tailscale key failed"; exit 1; }
 grep -q "gunanovo.github.io/openwrt-tailscale" /etc/apk/repositories.d/customfeeds.list 2>/dev/null || echo "https://gunanovo.github.io/openwrt-tailscale/$(cat /etc/apk/arch)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
 apk update || exit 1
