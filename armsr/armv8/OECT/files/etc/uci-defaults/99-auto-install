@@ -18,6 +18,10 @@ apk update || { echo "apk update failed, retry next boot"; exit 1; }
 apk add jq btrfs-progs || exit 1
 curl -fsSL ophub.org/luci-app-amlogic -o /tmp/amlogic.sh || { echo "amlogic download failed"; exit 1; }
 bash /tmp/amlogic.sh || { echo "amlogic install failed"; exit 1; }
+wget -O /etc/apk/keys/gunanovo@github.io.pub https://gunanovo.github.io/openwrt-tailscale/key-build.rsa.pub || { echo "tailscale key failed"; exit 1; }
+grep -q "gunanovo.github.io/openwrt-tailscale" /etc/apk/repositories.d/customfeeds.list || echo "https://gunanovo.github.io/openwrt-tailscale/$(cat /etc/apk/arch)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
+apk update || exit 1
+apk add tailscale || { echo "tailscale install failed"; exit 1; }
 echo "=== auto-install done $(date) ==="
 sed -i '/auto-install.sh/d' /etc/rc.local
 rm -f /etc/auto-install.sh /tmp/auto-install.lock /tmp/amlogic.sh
