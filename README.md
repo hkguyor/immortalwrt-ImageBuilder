@@ -33,8 +33,9 @@
 
 第一次開機請連接網絡確保可正常 `上網` ，後台自動下載安裝（請等待幾分鐘）：
 
-- N1 / OECT 6.12.y：`luci-app-amlogic` + `honk` + `luci-app-honk` + `tailscale`
-- OECT 6.1.y：`luci-app-amlogic` + `tailscale`，無 `honk`
+- N1：`luci-app-amlogic` + `honk` + `luci-app-honk` + `tailscale`
+- OECT：`luci-app-amlogic` + `honk` + `luci-app-honk` + `tailscale`
+
 
 ## 可選
 
@@ -43,8 +44,6 @@
 初次開機無法連網或需修改 IP，可先改好 IP 接回自家網絡後再次開機（請等待幾分鐘），後台會繼續下載安裝。
 
 ## honk / doona
-
-只限 N1 / OECT 6.12.y，OECT 6.1.y 無 honk
 
 - doona 面板：`http://192.168.50.99:9527/`
 - 請使用 IP 打開，不能用域名
