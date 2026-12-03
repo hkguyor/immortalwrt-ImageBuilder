@@ -1,6 +1,6 @@
 # ImmortalWrt-ImageBuilder
 
-用 ImageBuilder 構建 ImmortalWrt 25.12.2，給 N1 和 OECT 使用，不用完整源碼編譯。
+使用 ImageBuilder 構建 ImmortalWrt 25.12.2，給 N1 和 OECT 使用。
 
 ## 支援板子
 
@@ -31,16 +31,20 @@
 
 ## 首次開機自動安裝
 
-第一次開機請連接網絡，後台自動下載安裝（請等待幾分鐘）：
+第一次開機請連接網絡確保可正常 `上網` ，後台自動下載安裝（請等待幾分鐘）：
 
-- N1：`luci-app-amlogic` + `honk` + `luci-app-honk` + `tailscale`
-- OECT：`luci-app-amlogic` + `tailscale`，無 `honk`（可安裝 k6.12.18 版手動嘗試安裝 honk，詳詳看官方說明或看 Releases 相關說明。）
+- N1 / OECT 6.12.y：`luci-app-amlogic` + `honk` + `luci-app-honk` + `tailscale`
+- OECT 6.1.y：`luci-app-amlogic` + `tailscale`，無 `honk`
 
-可選：查看 `/tmp/auto-install.log`，如顯示 `auto-install done` 便是成功。
+## 可選
+
+連上網絡開機等兩分鐘左右 SSH 連接 192.168.50.99 默認 root 無密碼，輸入 `cat /tmp/auto-install.log`，看到最後顯示 `auto-install done` 便是安裝完成。
+如沒看到最後顯示 `auto-install done` 應該是安裝還沒完成，多等一會再次輸入 `cat /tmp/auto-install.log`。
+初次開機無法連網或需修改 IP，可先改好 IP 接回自家網絡後再次開機（請等待幾分鐘），後台會繼續下載安裝。
 
 ## honk / doona
 
-只限 N1，OECT 無 honk。
+只限 N1 / OECT 6.12.y，OECT 6.1.y 無 honk
 
 - doona 面板：`http://192.168.50.99:9527/`
 - 請使用 IP 打開，不能用域名
@@ -54,10 +58,13 @@
 
 ## 刷機方法
 
+N1：
 1. 下載 `Releases` 的 `.img.gz`，不用解成 `.img`
 2. 用 `balenaEtcher` / `Rufus` 直接寫 `.img.gz` 到 U 盤
-3. N1：U 盤啟動，開寶盒寫入 `emmc`，拔走 U 盤再從 `emmc` 啟動
-4. OECT：不能 U 盤啟動，目前未測
+3. U 盤啟動，開寶盒寫入 `emmc`，拔走 U 盤再從 `emmc` 啟動
+
+OECT：
+請使用 RKDevTool
 
 ## 感謝
 
