@@ -19,6 +19,7 @@
 ## 內置套件
 
 - `luci` + `luci-ssl`
+- `luci-app-argon-config`
 - `luci-app-homeproxy`
 - `luci-app-openclash`
 - `luci-app-passwall`
@@ -26,6 +27,7 @@
 - `luci-app-ttyd`
 - `luci-app-vlmcsd`
 - `docker` + `dockerman`
+- `tailscale`
 - `btrfs-progs`、`e2fsprogs`、`fdisk`、`jq`
 
 ## 首次開機自動安裝
