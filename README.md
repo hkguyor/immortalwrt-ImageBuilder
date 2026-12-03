@@ -34,9 +34,9 @@
 第一次開機請連接網絡，後台自動下載安裝（請等待幾分鐘）：
 
 - N1：`luci-app-amlogic` + `honk` + `luci-app-honk` + `tailscale`
-- OECT：`luci-app-amlogic` + `tailscale`，無 `honk`
+- OECT：`luci-app-amlogic` + `tailscale`，無 `honk`（可安裝 k6.12.18 版手動嘗試安裝 honk，詳詳看官方說明或看 Releases 相關說明。）
 
-可選：查看 `/tmp/auto-install.log`，如有 `auto-install done` 便是成功。
+可選：查看 `/tmp/auto-install.log`，如顯示 `auto-install done` 便是成功。
 
 ## honk / doona
 
