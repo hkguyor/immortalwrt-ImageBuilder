@@ -7,7 +7,7 @@
 | 板子 | 晶片 | 核心 | 備註 |
 | --- | --- | --- | --- |
 | N1 | s905d | 6.12.y | 含 honk |
-| OECT | RK3566 / wxy-oect | 6.1.y | 不含 honk |
+| OECT | RK3566 / wxy-oect | 6.12.y | 含 honk |
 
 ## 預設設定
 
