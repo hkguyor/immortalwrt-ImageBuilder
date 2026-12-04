@@ -176,11 +176,11 @@ jobs:
       - name: Delete OECT 6.1 firmware, keep 6.12 only
         run: |
           ls -lh ${{ env.PACKAGED_OUTPUTPATH }}/
-          rm -f ${{ env.PACKAGED_OUTPUTPATH }}/*k6.1*.img.gz
-          rm -f ${{ env.PACKAGED_OUTPUTPATH }}/*_6.1.*.img.gz
+          # 注意：k6.1.* 要帶點，k6.1* 會把 k6.12 也刪掉
+          rm -f ${{ env.PACKAGED_OUTPUTPATH }}/*_k6.1.*.img.gz
           ls -lh ${{ env.PACKAGED_OUTPUTPATH }}/
       - name: Release firmware
         uses: softprops/action-gh-release@v2
         with:
           tag_name: OECT-25.12.2-6.12.y-${{ github.run_number }}
-          files: ${{ env.PACKAGED_OUTPUTPATH }}/*k6.12*.img.gz
+          files: ${{ env.PACKAGED_OUTPUTPATH }}/*_k6.12.*.img.gz
