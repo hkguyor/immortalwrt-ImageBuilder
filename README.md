@@ -2,9 +2,9 @@
 
 使用 ImageBuilder 構建 ImmortalWrt 25.12.2，給 N1 和 OECT 使用。
 
-## 支援板子
+## 支援盒子
 
-| 板子 | 晶片 | 核心 | 備註 |
+| 盒子 | 晶片 | 核心 | 備註 |
 | --- | --- | --- | --- |
 | N1 | s905d | 6.12.y | 含 honk |
 | OECT | RK3566 / wxy-oect | 6.12.y | 含 honk |
