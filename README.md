@@ -1,6 +1,6 @@
 # ImmortalWrt-ImageBuilder
 
-使用 ImageBuilder 構建 ImmortalWrt 25.12.2，給 N1 和 OECT 使用。
+使用 ImageBuilder 構建 ImmortalWrt 25.12.2，適配 N1 / OECT 旁路由模式。
 
 ## 支援盒子
 
