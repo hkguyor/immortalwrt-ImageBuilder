@@ -36,7 +36,6 @@ case "$KVER" in
         sed -i "s|fallback: local|fallback: googledns|" /etc/honk/config.dae
         sed -i "/fallback: googledns/i \\            qname(geosite:cn) -> alidns" /etc/honk/config.dae
       fi
-      # honk 預設關，不和 openclash 搶，之後手動開
       /etc/init.d/honk disable || true
       /etc/init.d/honk stop || true
       echo "honk installed but disabled by default"
