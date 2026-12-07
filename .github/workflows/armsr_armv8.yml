@@ -168,7 +168,7 @@ jobs:
           openwrt_path: ${{ env.IMAGEBUILDER_DIR }}/bin/targets/armsr/armv8/*rootfs.tar.gz
           openwrt_board: wxy-oect
           kernel_repo: ophub/kernel
-          kernel_usage: flippy
+          kernel_usage: rk35xx
           openwrt_kernel: 6.1.y
           openwrt_size: 512/2048
           builder_name: hkguyor
