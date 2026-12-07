@@ -177,7 +177,6 @@ jobs:
       - name: Delete OECT 6.1 firmware, keep 6.12 only
         run: |
           ls -lh ${{ env.PACKAGED_OUTPUTPATH }}/
-          # 注意：k6.1.* 要帶點，k6.1* 會把 k6.12 也刪掉
           rm -f ${{ env.PACKAGED_OUTPUTPATH }}/*_k6.1.*.img.gz
           ls -lh ${{ env.PACKAGED_OUTPUTPATH }}/
       - name: Release firmware
