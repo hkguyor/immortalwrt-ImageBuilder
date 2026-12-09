@@ -35,14 +35,10 @@ jobs:
         run: |
           wget https://downloads.immortalwrt.org/releases/25.12.2/targets/armsr/armv8/immortalwrt-imagebuilder-${{ env.IMAGEBUILDER_VERSION }}-armsr-armv8.Linux-x86_64.tar.zst
           tar --zstd -xvf immortalwrt-imagebuilder-*.tar.zst
-      - name: Fix 99-auto-install permission
-        run: |
-          chmod +x armsr/armv8/N1/files/etc/uci-defaults/99-auto-install    
       - name: Build image
         working-directory: ./${{ env.IMAGEBUILDER_DIR }}
         run: |
           make image PROFILE=generic \
-            FILES="${{ github.workspace }}/armsr/armv8/N1/files" \
             PACKAGES=" \
               luci \
               luci-ssl \
@@ -117,14 +113,10 @@ jobs:
         run: |
           wget https://downloads.immortalwrt.org/releases/25.12.2/targets/armsr/armv8/immortalwrt-imagebuilder-${{ env.IMAGEBUILDER_VERSION }}-armsr-armv8.Linux-x86_64.tar.zst
           tar --zstd -xvf immortalwrt-imagebuilder-*.tar.zst
-      - name: Fix 99-auto-install permission
-        run: |
-          chmod +x armsr/armv8/OECT/files/etc/uci-defaults/99-auto-install 
       - name: Build image
         working-directory: ./${{ env.IMAGEBUILDER_DIR }}
         run: |
           make image PROFILE=generic \
-            FILES="${{ github.workspace }}/armsr/armv8/OECT/files" \
             PACKAGES=" \
               luci \
               luci-ssl \
