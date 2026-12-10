@@ -34,8 +34,8 @@
 
 第一次開機請連接網絡確保可正常 `上網` ，後台自動下載安裝（請等待幾分鐘）：
 
-- N1：[`honk`](https://github.com/daeuniverse/honk) + [`luci-app-honk`](https://github.com/QiuSimons/luci-app-daeuniverse) + [`tailscale`](https://github.com/GuNanOvO/openwrt-tailscale)
-- OECT：[`honk`](https://github.com/daeuniverse/honk) + [`luci-app-honk`](https://github.com/QiuSimons/luci-app-daeuniverse) + [`tailscale`](https://github.com/GuNanOvO/openwrt-tailscale)
+- N1：[`luci-app-amlogic`](https://github.com/ophub/luci-app-amlogic) + [`honk`](https://github.com/daeuniverse/honk) + [`luci-app-honk`](https://github.com/QiuSimons/luci-app-daeuniverse) + [`tailscale`](https://github.com/GuNanOvO/openwrt-tailscale)
+- OECT：[`luci-app-amlogic`](https://github.com/ophub/luci-app-amlogic) + [`honk`](https://github.com/daeuniverse/honk) + [`luci-app-honk`](https://github.com/QiuSimons/luci-app-daeuniverse) + [`tailscale`](https://github.com/GuNanOvO/openwrt-tailscale)
 
 
 ## 可選
