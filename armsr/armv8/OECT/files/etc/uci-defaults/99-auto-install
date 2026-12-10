@@ -43,6 +43,10 @@ if ! command -v amlogic >/dev/null 2>&1; then
   curl -fsSL ophub.org/luci-app-amlogic -o /tmp/amlogic.sh || exit 1
   bash /tmp/amlogic.sh || exit 1
   rm -f /tmp/amlogic.sh
+
+  # 刪除不需要的俄文語言包
+  apk del luci-i18n-amlogic-ru 2>/dev/null || true
+  echo "removed luci-i18n-amlogic-ru"
 fi
 
 # 2. 安裝 honk（僅在有 BTF 的 6.12/6.18 核心）
@@ -59,20 +63,29 @@ case "$KVER" in
       apk add honk@daeuniverse luci-app-honk@daeuniverse \
         luci-i18n-daeuniverse-zh-cn@daeuniverse luci-i18n-daeuniverse-zh-tw@daeuniverse || exit 1
 
-      # 預設設定
-      if [ -f /etc/honk/config.dae ]; then
+      # 只有在還是官方預設配置時，才套用 eth0 + DNS 預設
+      if [ -f /etc/honk/config.dae ] && grep -q "lan_interface: br-lan\|br-lan" /etc/honk/config.dae; then
+        echo "applying preferred default config (eth0 + DNS)"
         sed -i 's/br-lan/eth0/g' /etc/honk/config.dae
         sed -i "s|local: .*|alidns: 'udp://223.5.5.5:53'|" /etc/honk/config.dae
-        grep -q "googledns:" /etc/honk/config.dae || \
+        if ! grep -q "googledns:" /etc/honk/config.dae; then
           sed -i "/alidns:/a\\        googledns: 'udp://8.8.8.8:53'" /etc/honk/config.dae
+        fi
         sed -i "s|fallback: local|fallback: googledns|" /etc/honk/config.dae
-        grep -q "qname(geosite:cn) -> alidns" /etc/honk/config.dae || \
+        if ! grep -q "qname(geosite:cn) -> alidns" /etc/honk/config.dae; then
           sed -i "/fallback: googledns/i\\            qname(geosite:cn) -> alidns" /etc/honk/config.dae
+        fi
+      else
+        echo "config.dae already customized, keep user version"
       fi
+
       /etc/init.d/honk disable 2>/dev/null || true
       /etc/init.d/honk stop 2>/dev/null || true
       echo "honk installed (disabled by default)"
     fi
+    ;;
+  *)
+    echo "kernel $KVER too old or no BTF, skip honk"
     ;;
 esac
 
@@ -95,12 +108,12 @@ EOF
 
 chmod +x /etc/auto-install.sh
 
-# 確保 rc.local 會呼叫它（不管之前有沒有）
+# 確保 rc.local 會呼叫它
 if ! grep -q "auto-install.sh" /etc/rc.local 2>/dev/null; then
   sed -i '/exit 0/i /etc/auto-install.sh &' /etc/rc.local
 fi
 
-# 立即背景執行一次（不等重啟）
+# 立即背景執行一次
 /etc/auto-install.sh &
 
 # 這個 uci-defaults 本身可以刪除
