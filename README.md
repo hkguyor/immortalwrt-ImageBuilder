@@ -63,13 +63,13 @@ N1：
 2. 用 `balenaEtcher` / `Rufus` 直接寫 `.img.gz` 到 U 盤
 3. U 盤啟動，開寶盒寫入 `emmc`，拔走 U 盤再從 `emmc` 啟動
 
+OECT：
+請使用 RKDevTool
+
 ## 更新方法
 
 - 可使用晶晨寶盒 `手動上傳更新` 或 `在線下載更新`，默認勾選保留配置。
 - 更新前請先備份。
-
-OECT：
-請使用 RKDevTool
 
 ## 感謝
 
