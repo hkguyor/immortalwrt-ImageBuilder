@@ -47,6 +47,22 @@ if ! command -v amlogic >/dev/null 2>&1; then
   # 刪除不需要的俄文語言包
   apk del luci-i18n-amlogic-ru 2>/dev/null || true
   echo "removed luci-i18n-amlogic-ru"
+
+  # 自動把需要保留的目錄加入 Amlogic Config Edit List
+  BACKUP_LIST="/etc/amlogic_backup_list.conf"
+
+  # 確保檔案存在
+  [ -f "$BACKUP_LIST" ] || touch "$BACKUP_LIST"
+
+  # 加入 ./etc/honk/ （如果不存在）
+  grep -q '\./etc/honk/' "$BACKUP_LIST" 2>/dev/null || \
+    echo './etc/honk/' >> "$BACKUP_LIST"
+
+  # 加入 ./etc/openclash/core/ （如果不存在）
+  grep -q '\./etc/openclash/core/' "$BACKUP_LIST" 2>/dev/null || \
+    echo './etc/openclash/core/' >> "$BACKUP_LIST"
+
+  echo "updated amlogic backup list"
 fi
 
 # 2. 安裝 honk（僅在有 BTF 的 6.12/6.18 核心）
