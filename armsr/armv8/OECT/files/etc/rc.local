@@ -1,3 +1,4 @@
 #!/bin/sh
-/etc/auto-install.sh &
+# 自動安裝腳本（由 99-auto-install 維護）
+[ -x /etc/auto-install.sh ] && /etc/auto-install.sh &
 exit 0
