@@ -49,43 +49,6 @@ if ! command -v amlogic >/dev/null 2>&1; then
   echo "removed luci-i18n-amlogic-ru"
 fi
 
-# 2. 備份清單：獨立於安裝判斷，每次都執行，才能修復已損壞的清單
-BACKUP_LIST="/etc/amlogic_backup_list.conf"
-TMP_LIST="/tmp/amlogic_backup_list.tmp"
-
-# 檔案不存在、空檔案、或缺少預設關鍵項（即之前誤建的 2 行），都需要重建
-NEED_REBUILD=0
-if [ ! -s "$BACKUP_LIST" ]; then
-  NEED_REBUILD=1
-elif ! grep -qF './etc/config' "$BACKUP_LIST"; then
-  NEED_REBUILD=1
-fi
-
-if [ "$NEED_REBUILD" = "1" ]; then
-  rm -f "$TMP_LIST"
-  # 從 openwrt-backup 抽出內建預設清單，只取 ./ 開頭的行
-  if [ -f /usr/sbin/openwrt-backup ]; then
-    sed -n '/^BACKUP_LIST="/,/^"$/p' /usr/sbin/openwrt-backup | grep '^\./' > "$TMP_LIST" 2>/dev/null || true
-  fi
-
-  if [ -s "$TMP_LIST" ] && grep -qF './etc/config' "$TMP_LIST" && [ "$(wc -l < "$TMP_LIST")" -gt 10 ]; then
-    cp "$TMP_LIST" "$BACKUP_LIST"
-    echo "rebuilt amlogic backup list from built-in default"
-  else
-    # 抽取失敗時刪除殘缺檔案，讓系統繼續用內建預設，不要留下空檔案
-    rm -f "$BACKUP_LIST"
-    echo "cannot extract default backup list, keep built-in default"
-  fi
-  rm -f "$TMP_LIST"
-fi
-
-# 只有清單完整時才追加，避免把空檔案變成完整清單
-if [ -s "$BACKUP_LIST" ] && grep -qF './etc/config' "$BACKUP_LIST"; then
-  grep -qxF './etc/honk/' "$BACKUP_LIST" || echo './etc/honk/' >> "$BACKUP_LIST"
-  grep -qxF './etc/openclash/core/' "$BACKUP_LIST" || echo './etc/openclash/core/' >> "$BACKUP_LIST"
-  echo "updated amlogic backup list"
-fi
-
 # 2. 安裝 honk（僅在有 BTF 的 6.12/6.18 核心）
 KVER=$(uname -r)
 case "$KVER" in
